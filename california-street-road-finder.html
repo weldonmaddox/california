@@ -88,9 +88,44 @@ div.tratto { border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 
 p.tratto-n { font-size: 18px; font-weight: 700; color: var(--acc); margin: 6px 0 0 !important; }
 .azioni { margin-top: 12px; }
 .foglio { display: none; }
+/* the three searches, one tap from the top */
+nav.salti { margin: 0 0 14px; }
+.salti-tit { font-size: 17px; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
+.salti-bot { flex-wrap: wrap; gap: 8px; }
+.salti-bot button { flex: 1 1 auto; }
+/* search by page and square */
+.scelte-tit { margin: 12px 0 0; }
+.scelte { flex-wrap: wrap; gap: 10px; }
+.scelta { flex: 1 1 160px; min-width: 0; }
+.scelta select { width: 100%; }
+#ris_riq { margin-top: 14px; }
+.riq-titolo { font-size: 20px; margin: 4px 0 4px; }
+.riq-conta { font-size: 18px; margin: 0 0 6px; }
+p.nota-citta { font-size: 18px; border-left: 6px solid var(--sec); background: #fbfcfd; padding: 8px 12px; border-radius: 8px; }
+h3.riq-gruppo { font-size: 20px; color: var(--acc); margin: 16px 0 6px; }
+ul.voci { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+ul.voci li { margin: 0; max-width: 100%; }
+button.voce { background: #fff; color: var(--acc); border: 1px solid var(--line); border-radius: 10px; min-height: 48px; padding: 8px 12px;
+  font-size: 18px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: left; max-width: 100%; overflow-wrap: anywhere; }
+button.voce:hover, button.voce:focus-visible { border-color: var(--acc); }
+button.voce .tipo { font-size: 16px; font-weight: 500; color: var(--muted); text-decoration: none; display: inline-block; }
+button.voce.vista { background: #eef3f8; border-color: var(--acc); }
+button.voce.vista::after { content: " ✓"; }
+details.contea-riq { border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; margin: 8px 0; background: #fbfcfd; }
+details.contea-riq summary { cursor: pointer; font-weight: 700; font-size: 18px; min-height: 48px; display: flex; align-items: center; gap: 8px; list-style: none; }
+details.contea-riq summary::-webkit-details-marker { display: none; }
+details.contea-riq summary .grow { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+details.contea-riq .freccia { font-size: 24px; line-height: 1; color: var(--acc); transition: transform .15s; }
+details.contea-riq[open] .freccia { transform: rotate(90deg); }
+details.contea-riq .apri, details.contea-riq .chiudi { font-size: 16px; font-weight: 600; color: var(--acc); text-decoration: underline; }
+details.contea-riq .chiudi, details.contea-riq[open] .apri { display: none; }
+details.contea-riq[open] .chiudi { display: inline; }
+.torna-lista { margin: 0 0 8px; }
+#filtro_riq { width: 100%; margin-bottom: 6px; }
+#ris_riq_scheda { margin-top: 10px; scroll-margin-top: 12px; }
 @media (max-width: 520px) { header.app h1 { font-size: 24px; } .pagine { font-size: 23px; } article.strada h3 { font-size: 21px; } ul.pagine-v { font-size: 19px; } }
 @media print {
-  body.stampa-una main .card { display: none !important; }
+  body.stampa-una main .card, body.stampa-una main nav.salti { display: none !important; }
   body.stampa-una .foglio { display: block !important; font-size: 20px; }
   body.stampa-una .foglio article.strada { border: 2px solid #000; background: #fff; }
   body.stampa-una .foglio h3 { font-size: 34px; }
@@ -108,6 +143,15 @@ p.tratto-n { font-size: 18px; font-weight: 700; color: var(--acc); margin: 6px 0
 <body><nav class="sito-torna"><a href="bonus.html">← All your bonuses</a></nav>
 <header class="app"><div class="in"><div class="et"></div><h1></h1><div class="sub"></div></div></header>
 <main><div class="in">
+<nav class="salti" aria-label="Searches">
+  <p class="salti-tit">Look up by</p>
+  <div class="row salti-bot">
+    <button type="button" class="sec salto" data-vai="#cerca_via_card" data-campo="#q_via">Street or road name</button>
+    <button type="button" class="sec salto" data-vai="#cerca_riq_card" data-campo="#q_riq">Page and square</button>
+    <button type="button" class="sec salto" data-vai="#cerca_statale" data-campo="#q_strada">Highway number</button>
+  </div>
+</nav>
+
 <section class="card" id="cerca_via_card">
   <h2>Find a street or road</h2>
   <p class="muted">Pick the county, or All counties, and type the name in full or short: Main Street or Main St, Fifth or 5th, Mount or Mt. Part of a name is enough to start.</p>
@@ -122,6 +166,23 @@ p.tratto-n { font-size: 18px; font-weight: 700; color: var(--acc); margin: 6px 0
   <ul id="sugg" class="sugg nascosto" aria-label="Suggestions"></ul>
   <p class="muted" id="conta_vie"></p>
   <div id="ris_via" aria-live="polite"></div>
+</section>
+
+<section class="card" id="cerca_riq_card">
+  <h2>Find the roads on a page and square</h2>
+  <p class="muted">A line on the map with no name? Type the page and the square where you see it, for example 26 D4, and the Finder lists the named streets and roads that run there. Tap a name to see all its pages.</p>
+  <label class="lab" for="q_riq">Page and square</label>
+  <div class="row cerca">
+    <input id="q_riq" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="26 D4">
+    <button id="cerca_riq">List roads</button>
+  </div>
+  <p class="muted scelte-tit">Or pick them from the lists:</p>
+  <div class="row scelte">
+    <div class="scelta"><label class="lab" for="riq_pag">Page</label><select id="riq_pag"></select></div>
+    <div class="scelta"><label class="lab" for="riq_q">Square</label><select id="riq_q"></select></div>
+  </div>
+  <div id="ris_riq" aria-live="polite"></div>
+  <div id="ris_riq_scheda" aria-live="polite"></div>
 </section>
 
 <section class="card" id="cerca_statale">
@@ -144,6 +205,7 @@ p.tratto-n { font-size: 18px; font-weight: 700; color: var(--acc); margin: 6px 0
 <section class="card" id="come">
   <h2>How to read the answer</h2>
   <p>Pages and squares work as in Chapter 1 of the atlas, “How This Atlas Works”: letters A to F along the bottom of the map, numbers 1 to 8 down the sides.</p>
+  <p>For a page and square, the list on a state plate has only the roads that plate draws. In towns the state plates draw only the main streets: the answer counts the other town streets in the square and gives the city map page, where there is one.</p>
 </section>
 
 <section id="foglio" class="foglio" aria-hidden="true"></section>
@@ -248,7 +310,8 @@ function contea(ci) {
   }
   return c;
 }
-function codici(ci) { const c = contea(ci); if (!c.codici) c.codici = DATI.v[ci].c ? DATI.v[ci].c.split("|") : []; return c.codici; }
+const CODICI = [];                     // per county: the codes, split only when needed (without the search keys)
+function codici(ci) { return CODICI[ci] || (CODICI[ci] = DATI.v[ci].c ? DATI.v[ci].c.split("|") : []); }
 function gruppi(lista, pagina) {         // [n, ...] -> [{i, p, q: [squares]}], pages in the order they first come
   const out = [];
   lista.forEach((n) => {
@@ -274,7 +337,7 @@ function via(ci, j) {
   const f = pezzi[0].split(" ");
   const pp = f[3] || "", vicino = pp[0] === "!";
   const pi = coppie(vicino ? pp.slice(1) : pp)[0];
-  return { ci, j, riga, nome: contea(ci).nomi[j], paese: pi === undefined ? "" : v.p[pi], vicino, etichetta: f[4] || "",
+  return { ci, j, riga, nome: nomiDi(ci)[j], paese: pi === undefined ? "" : v.p[pi], vicino, etichetta: f[4] || "",
     tratti: pezzi.map((t) => tratto(v, t)) };
 }
 
@@ -584,6 +647,286 @@ function stampa(id) {
   window.print();
 }
 
+// ---------- page and square: the named roads the Finder knows in one square of a map page
+// The index is built in the browser the first time it's needed, once, from the same codes the name search reads
+// (no extra data): for every square of every map page, the street and road cards that run there. One entry per card and
+// square = county index << 17 | card index << 1 | 1 if drawn on that page (state plates: no «!» in front of S).
+const NS = DATI.ps.length * 48;           // keys 0..NS-1: state plates; NS..: city and detail pages
+let INDICE = null;                        // {inizio: Int32Array(keys + 1), voci: Int32Array}
+function costruisciIndice() {
+  const t0 = performance.now();
+  const K = NS + DATI.pc.length * 48;
+  const cod = new Int16Array(128).fill(-1);
+  for (let i = 0; i < BASE; i++) cod[DATI.alfa.charCodeAt(i)] = i;
+  const conta = new Int32Array(K + 1);
+  let voci = null, pos = null;
+  for (let giro = 0; giro < 2; giro++) {    // 1st round: how many cards per square; 2nd round: the cards
+    if (giro === 1) {
+      pos = new Int32Array(K + 1);
+      for (let k = 0; k < K; k++) pos[k + 1] = pos[k] + conta[k];
+      voci = new Int32Array(pos[K]);
+      conta.set(pos);
+    }
+    for (let ci = 0; ci < DATI.v.length; ci++) {
+      const s = DATI.v[ci].c || "";
+      let j = 0, campo = 0, dis = 1, mezzo = -1, inizio = true;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s.charCodeAt(i);
+        if (ch === 124 || ch === 126) {        // «|» next card, «~» next stretch of the same card
+          if (ch === 124) j++;
+          campo = 0; dis = 1; mezzo = -1; inizio = true; continue;
+        }
+        if (ch === 32) { campo++; mezzo = -1; inizio = campo === 0; continue; }
+        if (campo > 1) continue;               // A, P, L: not needed here
+        if (campo === 0 && inizio && ch === 33) { dis = 0; inizio = false; continue; }   // «!»: not drawn on the state plate
+        inizio = false;
+        if (mezzo < 0) { mezzo = cod[ch]; continue; }
+        const n = mezzo * BASE + cod[ch];
+        mezzo = -1;
+        const k = campo === 0 ? n : NS + n;
+        const e = (ci << 17) | (j << 1) | (campo === 0 ? dis : 1);
+        if (giro === 0) conta[k]++;
+        else voci[conta[k]++] = e;
+      }
+    }
+  }
+  INDICE = { inizio: pos, voci, ms: Math.round(performance.now() - t0) };
+}
+function leggiRiquadro(q) {               // "26 D4", "26D4", "p. 26 d4", "26-D4", "page 26, square D-4", "D4 26", "26 4D"
+  let s = String(q || "").toUpperCase().replace(/\(.*?\)/g, " ").replace(/[.,:;#·•/–—_]/g, " ")
+    .replace(/\b(SQUARE|SQ|GRID|ON|AT|IN|OF)\b/g, " ").replace(/^\s*(PAGE|PG|P)\s*/, "").replace(/\s+/g, " ").trim();
+  s = s.replace(/^(\d{1,4})\s*-?\s*(\d)\s*([A-Z])$/, "$1 $3$2");
+  let m = /^(\d{1,4})\s*-?\s*([A-Z])\s*-?\s*(\d{1,2})$/.exec(s);
+  if (m) return { p: +m[1], c: m[2], r: +m[3] };
+  m = /^([A-Z])\s*-?\s*(\d{1,2})\s*(?:(?:PAGE|PG|P)\s*)?(\d{1,4})$/.exec(s);
+  if (m) return { p: +m[3], c: m[1], r: +m[2] };
+  return null;
+}
+function intervallo(a) { return a.length ? Math.min(...a) + "–" + Math.max(...a) : ""; }
+function pagineMappe() {
+  return T("pagine_mappe", "The state plates are on pages {s}, the city maps on pages {c} and the detail maps on pages {d}.")
+    .replace("{s}", intervallo(DATI.ps)).replace("{c}", intervallo(DATI.pc.filter((p, i) => !DATI.pcd[i])))
+    .replace("{d}", intervallo(DATI.pc.filter((p, i) => DATI.pcd[i])));
+}
+function tipoMappa(p) {                   // {k: "stato" | "citta" | "dett", i: index in ps or pc} or null
+  const s = DATI.ps.indexOf(p);
+  if (s >= 0) return { k: "stato", i: s };
+  const c = DATI.pc.indexOf(p);
+  return c >= 0 ? { k: DATI.pcd[c] ? "dett" : "citta", i: c } : null;
+}
+function nomeMappa(m) {
+  return m.k === "stato" ? T("tav_stato", "state plate") : (m.k === "citta" ? T("mappa_citta_min", "city map") : T("mappa_dett_min", "detail map")) + ": " + DATI.pcn[m.i];
+}
+// a TIGER name that is an Interstate, US or State Route number (not «Business», ramps, forest roads like «Rte 13S12»)
+const RE_STATALE = /^(I-|US Hwy |US Highway |State Rte |State Route |State Hwy |State Highway |Hwy |Highway |Rte |Route )(\d{1,3})(?: [NSEW])?$/;
+function statale(nome, m, p) {            // -> the highway of DATI.statali that name stands for on this page, or null
+  const x = RE_STATALE.exec(nome);
+  if (!x) return null;
+  const t = /^I-/.test(x[1]) ? "I" : /^US /.test(x[1]) ? "US" : /^State /.test(x[1]) ? "SR" : null;
+  const r = +x[2];
+  let c = DATI.statali.filter((s) => s.r === r && (!t || s.t === t));
+  if (c.length > 1) c = c.filter((s) => (m.k === "stato" ? s.p : s.c || []).includes(p));
+  return c.length === 1 ? c[0] : null;
+}
+function senzaDirezione(n) { return n.replace(/^(?:N|S|E|W|NE|NW|SE|SW) /, ""); }
+function confronta(a, b) { return a.localeCompare(b, "en", { numeric: true, sensitivity: "base" }); }
+function quanti(n, uno, molti) { return n === 1 ? uno : molti.replace("{n}", num(n)); }
+const MAX_APERTE = 40;
+let RIQ = null;                           // the square on screen: {voci: [{ref, ...}]}
+function cercaRiquadro() {
+  const box = $("#ris_riq");
+  $("#ris_riq_scheda").innerHTML = "";
+  const v = String($("#q_riq").value || "").trim();
+  const d = leggiRiquadro(v);
+  const ko = (msg) => { box.innerHTML = `<p class="ko">${esc(msg)}</p>`; RIQ = null; };
+  if (!d) {
+    ko(/^\D*\d{1,4}\D*$/.test(v) && !/[A-Za-z]\s*-?\s*\d/.test(v) ? T("manca_riq", "Add the square after the page number, for example 26 D4.")
+      : /^[^0-9]*[A-Za-z]\s*-?\s*\d{1,2}[^0-9]*$/.test(v) ? T("manca_pag", "Add the page number before the square, for example 26 D4.")
+      : T("serve_riq", "Type the page number and the square, for example 26 D4."));
+    return;
+  }
+  const m = tipoMappa(d.p);
+  if (!m) { ko(T("non_mappa", "Page {p} isn’t a map page.").replace("{p}", d.p) + " " + pagineMappe()); return; }
+  const col = DATI.col.indexOf(d.c);
+  if (col < 0 || d.r < 1 || d.r > DATI.righe) {
+    ko(T("fuori_riq", "There’s no square {q}. The squares go from A to F along the bottom of the map and from 1 to 8 down the sides.").replace("{q}", d.c + d.r));
+    return;
+  }
+  sincronizzaScelte(d.p, d.c + d.r);
+  if (!INDICE) costruisciIndice();
+  const t0 = performance.now();
+  const k = (m.k === "stato" ? 0 : NS) + m.i * 48 + col * DATI.righe + (d.r - 1);
+  const carte = new Map();                 // card -> drawn here
+  for (let x = INDICE.inizio[k]; x < INDICE.inizio[k + 1]; x++) {
+    const e = INDICE.voci[x], ref = e >> 1;
+    carte.set(ref, (carte.get(ref) || 0) | (e & 1));
+  }
+  const dove = T("dove_riq", "Page {p}, square {q}").replace("{p}", d.p).replace("{q}", d.c + d.r);
+  const st = new Map(), vie = [], nonDis = [];
+  carte.forEach((dis, ref) => {
+    const ci = ref >> 16, j = ref & 0xffff;
+    if (!dis) { nonDis.push([ci, j]); return; }
+    const nome = nomiDi(ci)[j];
+    const s = statale(nome, m, d.p);
+    if (s) { st.set(s, 1); return; }
+    vie.push(via(ci, j));
+  });
+  const statali = [...st.keys()].sort((a, b) => ({ I: 0, US: 1, SR: 2 }[a.t] - { I: 0, US: 1, SR: 2 }[b.t]) || a.r - b.r);
+  // the groups: the town (Census place) the street is in, or the county outside the towns
+  const contee = new Set(vie.map((x) => x.ci));
+  const gruppi = new Map();
+  vie.forEach((x) => {
+    const g = inPaese(x) ? x.paese + (contee.size > 1 ? " (" + DATI.contee[x.ci] + " " + T("county", "County") + ")" : "")
+      : T("fuori_paesi", "{c} County, outside towns").replace("{c}", DATI.contee[x.ci]);
+    if (!gruppi.has(g)) gruppi.set(g, []);
+    gruppi.get(g).push(x);
+  });
+  const nomiG = [...gruppi.keys()].sort(confronta);
+  const n = vie.length + statali.length;
+  RIQ = { refs: [] };
+  let h = `<p class="riq-titolo"><b>${esc(dove)}</b> · ${esc(nomeMappa(m))}</p>`;
+  if (n) h += `<p class="riq-conta">${esc(quanti(n, T("una_strada", "1 named street or road runs here."), T("piu_strade", "{n} named streets and roads run here.")))}</p>`;
+  if (m.k === "stato" && nonDis.length) h += notaNonDisegnate(nonDis);
+  if (!n) {
+    h += `<p class="ko">${esc(m.k === "stato" && nonDis.length ? T("vuoto_stato_paese", "Besides those town streets, the state plate draws no named road in this square.")
+      : T("vuoto", "The Finder knows no named public road in this square. It may be ocean, a lake, land outside California, or open land with no named road."))}</p>`;
+  }
+  if (n) h += `<p class="muted">${esc(T("tocca", "Tap a name to see every page and square where it runs."))}</p>`;
+  if (statali.length) {
+    h += `<h3 class="riq-gruppo">${esc(T("gruppo_st", "Interstates, US and State Routes"))}</h3><ul class="voci voci-st">` +
+      statali.map((s) => { RIQ.refs.push(s); return `<li><button class="voce" data-r="${RIQ.refs.length - 1}">${esc(nomeStatale(s))} <span class="tipo">${esc(TIPI[s.t][1])}</span></button></li>`; }).join("") + `</ul>`;
+  }
+  if (vie.length) {
+    const aperte = vie.length <= MAX_APERTE || nomiG.length === 1;
+    h += `<h3 class="riq-gruppo">${esc(statali.length ? T("gruppo_vie_altre", "Other streets and roads, by town or county") : T("gruppo_vie", "Streets and roads, by town or county"))}</h3>`;
+    if (vie.length > 12) {
+      h += `<label class="lab" for="filtro_riq">${esc(aperte ? T("filtra_breve", "Type part of a name to narrow the list.") : T("filtra", "Many names here. Type part of a name to narrow the list, or tap a town or county to open it."))}</label>` +
+        `<input id="filtro_riq" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(T("filtra_es", "Oak"))}">` +
+        `<p id="filtro_vuoto" class="ko nascosto">${esc(T("filtro_vuoto", "No name in this square matches that."))}</p>`;
+    }
+    nomiG.forEach((g) => {
+      const lst = gruppi.get(g).sort((a, b) => confronta(senzaDirezione(a.nome), senzaDirezione(b.nome)) || confronta(a.nome, b.nome) || confronta(a.etichetta, b.etichetta));
+      const doppi = new Set(lst.map((x) => x.nome).filter((x, i, a) => a.indexOf(x) !== i));
+      h += `<details class="contea-riq"${aperte ? " open" : ""}><summary><span class="freccia" aria-hidden="true">›</span><span class="grow">${esc(g)} · ${esc(quanti(lst.length, T("uno_nome", "1 name"), T("piu_nomi", "{n} names")))}</span><span class="apri">${esc(T("apri", "Show"))}</span><span class="chiudi">${esc(T("chiudi", "Hide"))}</span></summary><ul class="voci">` +
+        lst.map((x) => {
+          RIQ.refs.push(x);
+          const e = etichetta(x.etichetta);
+          const extra = e && doppi.has(x.nome) ? e : (!inPaese(x) && x.paese ? T("vicino", "near") + " " + x.paese : "");
+          return `<li><button class="voce" data-r="${RIQ.refs.length - 1}">${esc(x.nome)}${extra ? ` <span class="tipo">${esc(extra)}</span>` : ""}</button></li>`;
+        }).join("") + `</ul></details>`;
+    });
+  }
+  // the thresholds of the data (dati/bonus/script/bonus1_finder_dati.py): a square counts from 0.15 mi, a page from 1 mi on
+  // the state plates and 0.5 mi on the city and detail maps (the street's main square and page always count)
+  h += `<p class="nota">${esc((m.k === "stato" ? T("nota_corti", "Short pieces are left out: a road that crosses this square for only a few hundred yards, or runs on this page for less than a mile, is listed where it runs longer.")
+    : T("nota_corti_citta", "Short pieces are left out: a road that crosses this square for only a few hundred yards, or runs on this page for less than half a mile, is listed where it runs longer.")))}</p>`;
+  if (col === 0 || col === DATI.col.length - 1 || d.r === 1 || d.r === DATI.righe) {
+    h += `<p class="nota">${esc(T("nota_bordo", "This square is at the edge of the map: roads in the strip that repeats on the next page may be listed only on that page."))}</p>`;
+  }
+  box.innerHTML = h;
+  RIQ.ms = Math.round(performance.now() - t0);
+  $$(".voce", box).forEach((b) => b.addEventListener("click", () => apriVoce(+b.getAttribute("data-r"))));
+  const f = $("#filtro_riq");
+  if (f) f.addEventListener("input", () => filtra(f.value, box));
+}
+const NOMI = [];
+function nomiDi(ci) { return (CACHE[ci] && CACHE[ci].nomi) || NOMI[ci] || (NOMI[ci] = DATI.v[ci].n ? DATI.v[ci].n.split("|") : []); }
+function elenco(lst) {                  // [a] -> "a"; [a, b] -> "a and b"; [a, b, c] -> "a, b and c"
+  return lst.length < 2 ? lst.join("") : lst.slice(0, -1).join(", ") + " " + T("e", "and") + " " + lst[lst.length - 1];
+}
+function mappeDi(pp) {                    // [64, 91] -> "the city map, page 64, and the detail map, page 91"
+  const parte = (l, t) => t + ", " + (l.length === 1 ? T("pag_min", "page") : T("pagg_min", "pages")) + " " + elenco(l);
+  const cit = pp.filter((p) => !DATI.pcd[DATI.pc.indexOf(p)]), det = pp.filter((p) => DATI.pcd[DATI.pc.indexOf(p)]);
+  return [cit.length ? parte(cit, T("la_citta", "the city map")) : "", det.length ? parte(det, T("la_dett", "the detail map")) : ""].filter(Boolean).join(", " + T("e", "and") + " ");
+}
+function notaNonDisegnate(lst) {          // the named streets and roads the state plate doesn't draw: where to look instead
+  const gr = { paese: { n: 0, con: 0, pag: new Map(), senza: new Map() }, fuori: { n: 0, con: 0, pag: new Map(), senza: new Map() } };
+  lst.forEach(([ci, j]) => {
+    const x = via(ci, j);
+    const g = inPaese(x) ? gr.paese : gr.fuori;
+    g.n++;
+    const pp = new Set();
+    x.tratti.forEach((t) => t.citta.forEach((c) => pp.add(c.p)));
+    if (pp.size) { g.con++; pp.forEach((p) => g.pag.set(p, (g.pag.get(p) || 0) + 1)); }
+    else { const t = x.paese || DATI.contee[x.ci] + " " + T("county", "County"); g.senza.set(t, (g.senza.get(t) || 0) + 1); }
+  });
+  // the pages most of them are on: at least one in ten of the streets that have a city or detail map, three at most
+  const pagine = (g) => [...g.pag.entries()].filter(([, c]) => c >= 0.1 * g.con).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([p]) => p).sort((a, b) => a - b);
+  const paesi = (g) => { const t = [...g.senza.entries()].sort((a, b) => b[1] - a[1]).map(([x]) => x); return t.length <= 3 ? elenco(t) : t.slice(0, 3).join(", ") + " " + T("e_altri", "and other towns"); };
+  let h = "";
+  const P = gr.paese, F = gr.fuori;
+  if (P.con) {
+    h += `<p class="nota-citta">${esc((P.con === 1 ? T("nota_citta_riq_1", "Town streets here are on {m}: in towns the state plate draws only the main streets. One more town street runs in this square.")
+      : T("nota_citta_riq", "Town streets here are on {m}: in towns the state plate draws only the main streets. {n} more town streets run in this square."))
+      .replace("{m}", mappeDi(pagine(P))).replace("{n}", num(P.con)))}</p>`;
+  }
+  const ps = P.n - P.con;
+  if (ps) {
+    h += `<p class="nota-citta">${esc((ps === 1 ? T("nota_paese_riq_1", "One more town street in {t} runs in this square. The state plate shows the town, not each street.")
+      : T("nota_paese_riq", "{n} more town streets in {t} run in this square. The state plate shows the town, not each street.")).replace("{n}", num(ps)).replace("{t}", paesi(P)))}</p>`;
+  }
+  if (F.n) {
+    let t = F.n === 1 ? T("nota_fuori_1", "One more named road outside towns runs in this square, but the state plate doesn’t draw it.")
+      : T("nota_fuori", "{n} more named roads outside towns run in this square, but the state plate doesn’t draw them.").replace("{n}", num(F.n));
+    if (F.con) t += " " + (F.con === F.n ? (F.n === 1 ? T("su_mappa_1", "It’s on {m}.") : T("su_mappa", "They’re on {m}."))
+      : T("su_mappa_parte", "{k} of them are on {m}.").replace("{k}", num(F.con))).replace("{m}", mappeDi(pagine(F)));
+    h += `<p class="nota-citta">${esc(t)}</p>`;
+  }
+  return h;
+}
+function filtra(q, box) {
+  const k = chiave(q).replace(/\|/g, " ").trim(), kc = k.replace(/ /g, "");
+  let tot = 0;
+  const ok = (li) => { const t = chiave(li.textContent).replace(/\|/g, " "); return !k || t.includes(k) || t.replace(/ /g, "").includes(kc); };
+  $$("details.contea-riq", box).forEach((dt) => {
+    let c = 0;
+    $$("li", dt).forEach((li) => { const si = ok(li); li.classList.toggle("nascosto", !si); if (si) c++; });
+    dt.classList.toggle("nascosto", c === 0);
+    if (k) dt.open = c > 0;
+    tot += c;
+  });
+  $$("ul.voci-st li", box).forEach((li) => { const si = ok(li); li.classList.toggle("nascosto", !si); if (si) tot++; });
+  $("#filtro_vuoto").classList.toggle("nascosto", tot > 0);
+}
+function apriVoce(r) {
+  const x = RIQ && RIQ.refs[r];
+  if (!x) return;
+  const box = $("#ris_riq_scheda");
+  const torna = `<button class="sec torna-lista">${esc(T("torna_lista", "↑ Back to the names in this square"))}</button>`;
+  box.innerHTML = torna + (x.tratti ? schedaVia(x) : schedaStatale(x));
+  attacca(box);
+  $$("#ris_riq .voce").forEach((b) => { const si = +b.getAttribute("data-r") === r; b.classList.toggle("vista", si); if (si) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  $(".torna-lista", box).addEventListener("click", () => {
+    const b = $$("#ris_riq .voce").find((y) => +y.getAttribute("data-r") === r) || $("#ris_riq");
+    if (b.scrollIntoView) b.scrollIntoView({ block: "center" });
+    if (b.focus) b.focus();
+  });
+  if (box.scrollIntoView) box.scrollIntoView({ block: "start" });
+}
+function sincronizzaScelte(p, q) {
+  const sp = $("#riq_pag"), sq = $("#riq_q");
+  if ([...sp.options].some((o) => o.value === String(p))) sp.value = String(p);
+  if ([...sq.options].some((o) => o.value === q)) sq.value = q;
+}
+function preparaScelte() {
+  const sp = $("#riq_pag"), sq = $("#riq_q");
+  const opz = (p, t) => `<option value="${p}">${esc(t)}</option>`;
+  sp.innerHTML = opz("", T("scegli_pag", "Pick a page")) +
+    `<optgroup label="${esc(T("gr_stato", "State plates"))}">` + DATI.ps.map((p) => opz(p, T("pag", "Page") + " " + p)).join("") + `</optgroup>` +
+    `<optgroup label="${esc(T("gr_citta", "City maps"))}">` + DATI.pc.map((p, i) => (DATI.pcd[i] ? "" : opz(p, T("pag", "Page") + " " + p + " · " + DATI.pcn[i]))).join("") + `</optgroup>` +
+    `<optgroup label="${esc(T("gr_dett", "Detail maps"))}">` + DATI.pc.map((p, i) => (DATI.pcd[i] ? opz(p, T("pag", "Page") + " " + p + " · " + DATI.pcn[i]) : "")).join("") + `</optgroup>`;
+  let q = opz("", T("scegli_q", "Pick a square"));
+  for (let c = 0; c < DATI.col.length; c++) for (let r = 1; r <= DATI.righe; r++) q += opz(DATI.col[c] + r, DATI.col[c] + r);
+  sq.innerHTML = q;
+  const scelto = () => {
+    if (!sp.value || !sq.value) return;
+    $("#q_riq").value = sp.value + " " + sq.value;
+    cercaRiquadro();
+  };
+  sp.addEventListener("change", scelto);
+  sq.addEventListener("change", scelto);
+}
+
 function avvia() {
   PREFERITI = (Memoria.leggi("preferiti", []) || []).filter((x) => typeof x === "string");
   const sel = $("#contea");
@@ -595,6 +938,14 @@ function avvia() {
   $("#q_via").addEventListener("input", suggerisci);
   sel.addEventListener("change", () => { if ($("#q_via").value.trim()) cercaVia(); });
   $("#cerca_strada").addEventListener("click", cercaStatale);
+  $("#cerca_riq").addEventListener("click", cercaRiquadro);
+  $("#q_riq").addEventListener("keydown", (e) => { if (e.key === "Enter") cercaRiquadro(); });
+  preparaScelte();
+  $$("button.salto").forEach((b) => b.addEventListener("click", () => {          // the three searches, one tap from the top
+    const sez = $(b.getAttribute("data-vai")), campo = $(b.getAttribute("data-campo"));
+    if (sez && sez.scrollIntoView) sez.scrollIntoView({ block: "start" });
+    if (campo && campo.focus) campo.focus({ preventScroll: true });
+  }));
   $("#q_strada").addEventListener("keydown", (e) => { if (e.key === "Enter") cercaStatale(); });
   window.addEventListener("afterprint", () => document.body.classList.remove("stampa-una"));
   mostraPreferiti();
